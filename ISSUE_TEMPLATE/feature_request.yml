@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest a new capability, codec, or platform support.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Albumen is pre-alpha. Proposals for a new codec or for any change to
+        the `.mva` format follow the format-change process described in
+        https://github.com/albumen-rs/.github/blob/main/CONTRIBUTING.md#proposing-a-change-to-the-mva-format
+        and should start with a discussion, not an implementation.
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repository
+      options:
+        - albumen (CLI, format, codecs, core)
+        - albumen-corpus
+        - .github (documentation, templates)
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you are trying to solve
+      description: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: The solution you would like
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Benchmarks, prior art, and links are welcome. Do not attach photos containing personal data.
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License constraint
+      options:
+        - label: If this involves a new codec or dependency, I understand it must be permissively licensed (no GPL, AGPL, or LGPL) for Albumen's core crates.
+          required: false

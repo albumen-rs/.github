@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security and data-loss reports
+    url: https://github.com/albumen-rs/albumen/security/advisories/new
+    about: Decoder crashes, round-trip mismatches, and anything else that could lose photos must be reported privately, not as a public issue. See SECURITY.md.
+  - name: Format change proposals
+    url: https://github.com/albumen-rs/albumen/issues/new
+    about: Changes to the .mva format start as a discussion in the albumen repository. See CONTRIBUTING.md for the process.

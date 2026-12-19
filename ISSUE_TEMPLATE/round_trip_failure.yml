@@ -1,0 +1,105 @@
+name: Round-trip failure
+description: A file did not come back bit-for-bit after pack and unpack, or verify reports a mismatch.
+title: "[Round-trip]: "
+labels: ["round-trip", "data-loss"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A round-trip mismatch means Albumen altered or lost the bytes of a
+        photograph. We treat this as critical.
+
+        **Do not attach the photo.** Photos can contain GPS coordinates, faces,
+        and other personal data. Start with the BLAKE3 hashes. If the
+        maintainers need the file itself, they will ask for a
+        location-stripped copy or for a synthetic file with the same
+        properties.
+
+        **Was the photo your only copy?** Say so. Keep the damaged pack and
+        every copy of the file exactly as they are and do not overwrite them.
+  - type: input
+    id: blake3-original
+    attributes:
+      label: BLAKE3 hash of the original file
+      description: Output of `b3sum original.jpg`, taken from the untouched original.
+      placeholder: "e81cd6c0d3f9b4…"
+    validations:
+      required: true
+  - type: input
+    id: blake3-restored
+    attributes:
+      label: BLAKE3 hash of the restored file
+      description: Output of `b3sum restored.jpg`, or "file missing" or "did not unpack".
+      placeholder: "0f7d1f3a9c22…"
+    validations:
+      required: true
+  - type: input
+    id: file-type
+    attributes:
+      label: File type
+      description: Extension and real format of the original.
+      placeholder: "JPEG (.jpg), 24 MP, progressive"
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Camera or software that produced the file
+      placeholder: "Sony A7 III, firmware 3.01 / Adobe Lightroom export"
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: File size in bytes
+      placeholder: "12345678"
+    validations:
+      required: false
+  - type: dropdown
+    id: codec
+    attributes:
+      label: Codec used in the pack
+      options:
+        - stored (no compression)
+        - zstd
+        - lepton
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The exact commands you ran and their full output, including what `albumen verify` and `albumen report` print for the pack.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: How does the restored file differ?
+      description: For example "truncated at 1048576 bytes", "first bytes identical, differs from offset 0x2A00", "will not open". If you compared the two files, include the output of a binary comparison.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `albumen version`, or the commit hash.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Pack size, number of photos, how the pack was created and stored (for example on a network drive or after a sync), and anything else that might matter.

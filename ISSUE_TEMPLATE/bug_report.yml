@@ -1,0 +1,95 @@
+name: Bug report
+description: Something does not work as expected, but no photo was lost or altered.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach photos.** Photos can contain GPS coordinates, faces,
+        and other personal data. Provide the BLAKE3 hash instead, so the
+        maintainers can ask for a safe substitute if the file itself is needed.
+
+        If a file did not survive a pack/unpack round trip, or if `verify`
+        reports a mismatch, use the **Round-trip failure** template instead.
+  - type: input
+    id: blake3
+    attributes:
+      label: BLAKE3 hash of the input file
+      description: Output of `b3sum yourfile`. Paste "none" if the bug does not involve a specific file.
+      placeholder: "e81cd6c0d3f9b4…"
+    validations:
+      required: true
+  - type: input
+    id: file-type
+    attributes:
+      label: File type
+      description: Extension and real format of the input, if any.
+      placeholder: "JPEG (.jpg), 24 MP"
+    validations:
+      required: false
+  - type: input
+    id: camera
+    attributes:
+      label: Camera or software that produced the file
+      placeholder: "Sony A7 III, firmware 3.01"
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including the full command you ran and its complete output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Repository
+      options:
+        - albumen (CLI, format, codecs, core)
+        - albumen-corpus
+        - .github (documentation, templates)
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `albumen version`, or the commit hash.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic files or describe how to generate them. Do not attach real photos.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      render: shell
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
